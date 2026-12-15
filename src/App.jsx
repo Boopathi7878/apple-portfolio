@@ -13,6 +13,7 @@ import {
   Bot,
   CircuitBoard,
 } from "lucide-react";
+import { FaInstagram } from "react-icons/fa6";
 
 /* ------------------------------------------------------------------ */
 /*  PLACEHOLDER CONTENT — swap everything here for your own name,     */
@@ -37,15 +38,17 @@ const HOBBIES = [
 // Form messages are delivered here through FormSubmit (formsubmit.co).
 const CONTACT_EMAIL = "boopathikumarelect@gmail.com";
 
-// Paste your profile link between the quotes. Instagram links stay hidden while this is empty.
-const INSTAGRAM_URL = "https://www.instagram.com/madeby.boopathi?knvt=cXNidjJjdHM1a3Ru&utm_source=qr";
+// Paste your profile link between the quotes. The Instagram button is not clickable while this is empty.
+const INSTAGRAM_URL = "";
 
-function InstagramLink({ className = "", children = "Instagram" }) {
-  if (!INSTAGRAM_URL) return null;
+function InstagramLink({ className = "" }) {
+  const Tag = INSTAGRAM_URL ? "a" : "span";
+  const linkProps = INSTAGRAM_URL ? { href: INSTAGRAM_URL, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`underline ${className}`}>
-      {children}
-    </a>
+    <Tag {...linkProps} className={`inline-flex items-center gap-2 text-[#2B2B28] hover:underline ${className}`}>
+      <FaInstagram size={20} aria-hidden="true" />
+      See my Instagram profile
+    </Tag>
   );
 }
 
@@ -477,7 +480,9 @@ function Hero() {
           Start a project
         </a>
       </div>
-      <InstagramLink className="block -mt-12 mb-12 text-sm text-[#2B2B28]">See my work on Instagram</InstagramLink>
+      <div className="-mt-12 mb-12">
+        <InstagramLink className="px-5 py-2.5 rounded-full border-2 border-[#2B2B28] text-sm" />
+      </div>
       <RetroComputer />
     </section>
   );
@@ -544,7 +549,7 @@ function Services({ onEnquire }) {
                   </ul>
                   <div className="mt-auto">
                     {title === "Social media handling" && (
-                      <InstagramLink className="block text-xs text-[#2B2B28] mb-4">See my work on Instagram</InstagramLink>
+                      <InstagramLink className="text-sm mb-4" />
                     )}
                     {work.length > 0 && (
                       <p className="text-xs text-[#2B2B28]/60 mb-4">Built before: {work.join(", ")}</p>
@@ -696,7 +701,7 @@ function Footer() {
           </span>
         </div>
         <div className="flex items-center gap-4">
-          <InstagramLink className="text-xs text-[#2B2B28]/70" />
+          <InstagramLink className="text-xs" />
           <a href="https://github.com/Boopathi7878" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <Link2 size={18} />
           </a>
