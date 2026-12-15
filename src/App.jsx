@@ -4,6 +4,8 @@ import {
   Gamepad2,
   Link2,
   Cpu,
+  Share2,
+  Globe,
   AtSign,
   Mail,
   ChevronRight,
@@ -22,8 +24,8 @@ import {
 
 const PROFILE = {
   name: "Boopathi K",
-  tagline: "Building ideas into things that work.",
-  bio: "I’m a developer who loves turning ideas into real projects. I explore AI, machine learning, software, IoT, and hardware while constantly learning, experimenting, breaking things, and building them better.",
+  tagline: "Social media, websites and hardware, handled for you.",
+  bio: "I’m a developer working in AI, software, IoT and electronics. Tell me what your business needs and I’ll build it or run it.",
 };
 const HOBBIES = [
   { icon: Cpu, label: "AI & Machine Learning" },
@@ -33,38 +35,30 @@ const HOBBIES = [
   { icon: Gamepad2, label: "Gaming" },
   { icon: BookOpen, label: "Learning & Exploring" },
 ];
-const PROJECTS = [
+// Replace with your real email before publishing.
+const CONTACT_EMAIL = "boopathikumarelect@gmail.com";
+
+const SERVICES = [
   {
-  title: "Pi Home Server",
-  subtitle: "Self-hosted personal server",
-  desc: "A Raspberry Pi-based home server for experimenting with self-hosting, network storage, Docker containers, Portainer, Tailscale, and secure remote access.",
-  specs: ["Raspberry Pi", "Docker", "Portainer", "Tailscale"],
-  image: "https://picsum.photos/seed/pi-server/1200/900",
-  link: "#",
-},
-  {
-    title: "AQI Forecasting",
-    subtitle: "Air quality prediction system",
-    desc: "A time-series forecasting system that analyzes historical air-quality data and predicts future AQI using statistical forecasting techniques and city-level models.",
-    specs: ["Python", "ARIMA", "AutoARIMA", "Pandas"],
-    image: "https://picsum.photos/seed/aqi-forecast/1200/900",
-    link: "#",
+    icon: Share2,
+    title: "Social media handling",
+    desc: "I plan, write and post for your accounts, so your pages stay active while you run your business.",
+    includes: ["Monthly content calendar", "Captions for posts and reels", "Scheduling and posting", "Replies to comments and messages", "Monthly performance report"],
+    work: [],
   },
   {
-    title: "RetroTwin AI",
-    subtitle: "AI digital twin for MSME manufacturing",
-    desc: "A smart retrofit platform that combines IoT sensor data, real-time monitoring, anomaly detection, and predictive maintenance to help manufacturers understand machine health.",
-    specs: ["ESP32", "FastAPI", "React", "Machine Learning"],
-    image: "https://picsum.photos/seed/retrotwin/1200/900",
-    link: "#",
+    icon: Globe,
+    title: "Website development",
+    desc: "Mobile-friendly websites and web apps, from a single landing page to a dashboard with a backend.",
+    includes: ["Business and portfolio sites", "Web apps with React and FastAPI", "Dashboards and AI features", "Deployment and updates"],
+    work: ["RetroTwin AI", "AI Study Assistant"],
   },
   {
-    title: "AI Study Assistant",
-    subtitle: "RAG-powered learning platform",
-    desc: "A document-based AI assistant that allows students to upload study materials and ask questions using Retrieval-Augmented Generation, embeddings, and semantic search.",
-    specs: ["Python", "RAG", "Streamlit", "Hugging Face"],
-    image: "https://picsum.photos/seed/ai-study/1200/900",
-    link: "#",
+    icon: CircuitBoard,
+    title: "Hardware development",
+    desc: "Working prototypes that bring electronics, sensors and software together.",
+    includes: ["ESP32 and Raspberry Pi builds", "IoT sensor monitoring", "Self-hosted home or office servers", "Prototypes for small manufacturers"],
+    work: ["Pi Home Server", "RetroTwin AI"],
   },
 ];
 
@@ -95,7 +89,7 @@ const POSTS = [
   },
 ];
 
-const NAV_ITEMS = ["Home", "Hobbies", "Projects", "Blog"];
+const NAV_ITEMS = ["Home", "Services", "Hobbies", "Blog", "Contact"];
 const RAINBOW = ["#61BB46", "#FDB827", "#F5821F", "#E03A3E", "#963CBD", "#009DDC"];
 
 /* ------------------------------------------------------------------ */
@@ -243,7 +237,7 @@ function MenuBar({ active, onNav }) {
       {/* new: floating frosted glass nav */}
       <div className="sticky top-9 z-40 flex justify-center pointer-events-none">
         <div
-          className="pointer-events-auto mt-3 flex items-center gap-6 px-6 py-2.5 rounded-full border border-white/40"
+          className="pointer-events-auto mt-3 flex items-center gap-3 sm:gap-6 px-4 sm:px-6 py-2.5 rounded-full border border-white/40"
           style={{
             background: "rgba(245,241,230,0.65)",
             backdropFilter: "blur(14px)",
@@ -455,18 +449,18 @@ function Hero() {
       <p className="text-[#2B2B28]/55 leading-relaxed max-w-xl mx-auto mb-10">{PROFILE.bio}</p>
       <div className="flex items-center justify-center gap-3 mb-16">
         <a
-          href="#projects"
+          href="#services"
           className="px-6 py-3 bg-[#2B2B28] text-[#F5F1E6] text-sm rounded-full hover:opacity-85 transition-opacity"
           style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
         >
-          View Projects
+          See services
         </a>
         <a
-          href="#blog"
+          href="#contact"
           className="px-6 py-3 text-sm rounded-full border-2 border-[#2B2B28] text-[#2B2B28] hover:bg-[#2B2B28] hover:text-[#F5F1E6] transition-colors"
           style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
         >
-          Read Blog
+          Start a project
         </a>
       </div>
       <RetroComputer />
@@ -480,9 +474,9 @@ function Hero() {
 
 function Hobbies() {
   return (
-    <section id="hobbies" className="max-w-6xl mx-auto px-4 py-16 md:py-20">
+    <section id="hobbies" className="scroll-mt-24 max-w-6xl mx-auto px-4 py-16 md:py-20">
       <Reveal>
-        <SectionLabel n="01">Hobbies</SectionLabel>
+        <SectionLabel n="02">Hobbies</SectionLabel>
       </Reveal>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
         {HOBBIES.map(({ icon: Icon, label }, i) => (
@@ -509,70 +503,74 @@ function Hobbies() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Projects — modern Apple.com-style product cards with imagery       */
+/*  Services — each one in a classic desktop window                   */
 /* ------------------------------------------------------------------ */
 
-function Projects() {
+function Services({ onEnquire }) {
   return (
-    <section id="projects" className="bg-[#2B2B28] py-20 md:py-28">
+    <section id="services" className="scroll-mt-24 bg-[#2B2B28] py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-4">
         <Reveal>
-          <SectionLabel n="02" dark>
-            Projects
-          </SectionLabel>
+          <SectionLabel n="01" dark>Services</SectionLabel>
         </Reveal>
-        <div className="grid sm:grid-cols-2 gap-6">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08}>
-              <div className="rounded-[28px] overflow-hidden bg-[#F5F1E6] group h-full flex flex-col">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={`${p.title} preview`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F1E6]/90 backdrop-blur">
-                    <TrafficLights />
-                  </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {SERVICES.map(({ icon: Icon, title, desc, includes, work }, i) => (
+            <Reveal key={title} delay={i * 0.08}>
+              <article className="h-full flex flex-col rounded-2xl overflow-hidden bg-[#F5F1E6]">
+                <div className="flex items-center px-4 py-3 bg-[#E9E2D2] border-b-2 border-[#2B2B28]">
+                  <TrafficLights />
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3
-                    className="text-xl text-[#2B2B28] mb-1"
-                    style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontWeight: 700 }}
-                  >
-                    {p.title}
-                  </h3>
-                  <span
-                    className="text-xs uppercase tracking-wide text-[#2B2B28]/45 mb-3"
-                    style={{ fontFamily: "'Space Mono', monospace" }}
-                  >
-                    {p.subtitle}
-                  </span>
-                  <p className="text-sm text-[#2B2B28]/70 leading-relaxed mb-4">{p.desc}</p>
-                  <div className="flex flex-wrap gap-2 mb-5 mt-auto">
-                    {p.specs.map((s) => (
-                      <span
-                        key={s}
-                        className="text-[10px] px-2.5 py-1 rounded-full border border-[#2B2B28]/25 text-[#2B2B28]/65"
-                        style={{ fontFamily: "'Space Mono', monospace" }}
-                      >
-                        {s}
-                      </span>
-                    ))}
+                  <Icon size={36} strokeWidth={1.5} color="#2B2B28" className="mb-4" />
+                  <h3 className="text-xl font-bold text-[#2B2B28] mb-2">{title}</h3>
+                  <p className="text-sm text-[#2B2B28]/70 leading-relaxed mb-4">{desc}</p>
+                  <ul className="list-disc pl-4 space-y-1 text-sm text-[#2B2B28] mb-5">
+                    {includes.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <div className="mt-auto">
+                    {work.length > 0 && (
+                      <p className="text-xs text-[#2B2B28]/60 mb-4">Built before: {work.join(", ")}</p>
+                    )}
+                    <button
+                      onClick={() => onEnquire(title)}
+                      className="w-full py-3 rounded-full bg-[#2B2B28] text-[#F5F1E6] text-sm hover:opacity-85"
+                    >
+                      Enquire about this
+                    </button>
                   </div>
-                  <a
-                    href={p.link}
-                    className="inline-flex items-center gap-1 text-sm text-[#009DDC] hover:underline w-fit"
-                    style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontWeight: 600 }}
-                  >
-                    Learn more <ChevronRight size={15} />
-                  </a>
                 </div>
-              </div>
+              </article>
             </Reveal>
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+function Contact({ service, setService }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`${service} enquiry from ${data.get("name")}`);
+    const body = encodeURIComponent(data.get("details"));
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  }
+  const field = "w-full rounded-xl border-2 border-[#2B2B28] bg-[#F5F1E6] px-4 py-3 text-sm text-[#2B2B28]";
+
+  return (
+    <section id="contact" className="scroll-mt-24 max-w-2xl mx-auto px-4 pb-24">
+      <SectionLabel n="04">Contact</SectionLabel>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input name="name" required placeholder="Your name" aria-label="Your name" className={field} />
+        <select value={service} onChange={(e) => setService(e.target.value)} aria-label="Service" className={field}>
+          {SERVICES.map((s) => <option key={s.title}>{s.title}</option>)}
+        </select>
+        <textarea name="details" required rows={5} placeholder="What do you need, and by when?" aria-label="Project details" className={field} />
+        <button type="submit" className="px-6 py-3 rounded-full bg-[#2B2B28] text-[#F5F1E6] text-sm">
+          Open email to send
+        </button>
+      </form>
     </section>
   );
 }
@@ -583,7 +581,7 @@ function Projects() {
 
 function Blog() {
   return (
-    <section id="blog" className="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <section id="blog" className="scroll-mt-24 max-w-6xl mx-auto px-4 py-16 md:py-24">
       <Reveal>
         <SectionLabel n="03">Blog</SectionLabel>
       </Reveal>
@@ -647,7 +645,7 @@ function Footer() {
           <a href="#" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <AtSign size={18} />
           </a>
-          <a href="#" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
+          <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <Mail size={18} />
           </a>
         </div>
@@ -662,6 +660,7 @@ function Footer() {
 
 export default function App() {
   const [active, setActive] = useState("home");
+  const [service, setService] = useState(SERVICES[0].title);
 
   useEffect(() => {
     function onScroll() {
@@ -679,6 +678,11 @@ export default function App() {
 
   function handleNav(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function handleEnquire(title) {
+    setService(title);
+    handleNav("contact");
   }
 
   return (
@@ -703,9 +707,10 @@ export default function App() {
 
       <MenuBar active={active} onNav={handleNav} />
       <Hero />
+      <Services onEnquire={handleEnquire} />
       <Hobbies />
-      <Projects />
       <Blog />
+      <Contact service={service} setService={setService} />
       <Footer />
     </div>
   );
