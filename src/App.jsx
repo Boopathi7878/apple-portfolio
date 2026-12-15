@@ -37,6 +37,18 @@ const HOBBIES = [
 // Form messages are delivered here through FormSubmit (formsubmit.co).
 const CONTACT_EMAIL = "boopathikumarelect@gmail.com";
 
+// Paste your profile link between the quotes. Instagram links stay hidden while this is empty.
+const INSTAGRAM_URL = "";
+
+function InstagramLink({ className = "", children = "Instagram" }) {
+  if (!INSTAGRAM_URL) return null;
+  return (
+    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`underline ${className}`}>
+      {children}
+    </a>
+  );
+}
+
 const gmailLink = (subject = "", body = "") =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -465,6 +477,7 @@ function Hero() {
           Start a project
         </a>
       </div>
+      <InstagramLink className="block -mt-12 mb-12 text-sm text-[#2B2B28]">See my work on Instagram</InstagramLink>
       <RetroComputer />
     </section>
   );
@@ -530,6 +543,9 @@ function Services({ onEnquire }) {
                     {includes.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                   <div className="mt-auto">
+                    {title === "Social media handling" && (
+                      <InstagramLink className="block text-xs text-[#2B2B28] mb-4">See my work on Instagram</InstagramLink>
+                    )}
                     {work.length > 0 && (
                       <p className="text-xs text-[#2B2B28]/60 mb-4">Built before: {work.join(", ")}</p>
                     )}
@@ -680,6 +696,7 @@ function Footer() {
           </span>
         </div>
         <div className="flex items-center gap-4">
+          <InstagramLink className="text-xs text-[#2B2B28]/70" />
           <a href="https://github.com/Boopathi7878" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <Link2 size={18} />
           </a>
