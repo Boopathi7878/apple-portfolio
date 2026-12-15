@@ -38,7 +38,7 @@ const HOBBIES = [
 const CONTACT_EMAIL = "boopathikumarelect@gmail.com";
 
 // Paste your profile link between the quotes. Instagram links stay hidden while this is empty.
-const INSTAGRAM_URL = "";
+const INSTAGRAM_URL = "https://www.instagram.com/madeby.boopathi?knvt=cXNidjJjdHM1a3Ru&utm_source=qr";
 
 function InstagramLink({ className = "", children = "Instagram" }) {
   if (!INSTAGRAM_URL) return null;
