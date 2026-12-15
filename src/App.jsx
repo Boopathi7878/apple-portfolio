@@ -6,7 +6,6 @@ import {
   Cpu,
   Share2,
   Globe,
-  AtSign,
   Mail,
   ChevronRight,
   FileText,
@@ -35,8 +34,11 @@ const HOBBIES = [
   { icon: Gamepad2, label: "Gaming" },
   { icon: BookOpen, label: "Learning & Exploring" },
 ];
-// Replace with your real email before publishing.
+// Form messages are delivered here through FormSubmit (formsubmit.co).
 const CONTACT_EMAIL = "boopathikumarelect@gmail.com";
+
+const gmailLink = (subject = "", body = "") =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 const SERVICES = [
   {
@@ -549,28 +551,67 @@ function Services({ onEnquire }) {
 }
 
 function Contact({ service, setService }) {
-  function handleSubmit(e) {
+  const [status, setStatus] = useState("idle");
+  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`${service} enquiry from ${data.get("name")}`);
-    const body = encodeURIComponent(data.get("details"));
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, service, _subject: `${service} enquiry from ${data.name}`, _template: "table" }),
+      });
+      const result = await res.json();
+      if (!res.ok || String(result.success) !== "true") throw new Error(result.message);
+      form.reset();
+      setMessage("");
+      setStatus("sent");
+    } catch (err) {
+      console.error("Contact form:", err);
+      setStatus("error");
+    }
   }
+
+  function copyEmail() {
+    navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true)).catch(() => {});
+  }
+
   const field = "w-full rounded-xl border-2 border-[#2B2B28] bg-[#F5F1E6] px-4 py-3 text-sm text-[#2B2B28]";
 
   return (
     <section id="contact" className="scroll-mt-24 max-w-2xl mx-auto px-4 pb-24">
       <SectionLabel n="04">Contact</SectionLabel>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input name="name" required placeholder="Your name" aria-label="Your name" className={field} />
+        <input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={field} />
+        <input name="email" type="email" required autoComplete="email" placeholder="Your email, so I can reply" aria-label="Your email" className={field} />
         <select value={service} onChange={(e) => setService(e.target.value)} aria-label="Service" className={field}>
           {SERVICES.map((s) => <option key={s.title}>{s.title}</option>)}
         </select>
-        <textarea name="details" required rows={5} placeholder="What do you need, and by when?" aria-label="Project details" className={field} />
-        <button type="submit" className="px-6 py-3 rounded-full bg-[#2B2B28] text-[#F5F1E6] text-sm">
-          Open email to send
+        <textarea name="details" required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What do you need, and by when?" aria-label="Project details" className={field} />
+        {/* spam trap: people never see or fill this */}
+        <input name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+        <button type="submit" disabled={status === "sending"} className="px-6 py-3 rounded-full bg-[#2B2B28] text-[#F5F1E6] text-sm disabled:opacity-50">
+          {status === "sending" ? "Sending…" : "Send message"}
         </button>
+        <p role="status" className="text-sm text-[#2B2B28]">
+          {status === "sent" && "Message sent. I’ll reply to your email."}
+          {status === "error" && "Your message wasn’t sent. Please use one of the options below."}
+        </p>
       </form>
+
+      <div className="mt-6 text-sm text-[#2B2B28] space-y-2">
+        <p className="break-all">Or email me at {CONTACT_EMAIL}</p>
+        <div className="flex flex-wrap gap-4 underline">
+          <a href={gmailLink(`${service} enquiry`, message)} target="_blank" rel="noopener noreferrer">Write in Gmail</a>
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${service} enquiry`)}&body=${encodeURIComponent(message)}`}>Use my mail app</a>
+          <button type="button" onClick={copyEmail} className="underline">{copied ? "Copied" : "Copy address"}</button>
+        </div>
+      </div>
     </section>
   );
 }
@@ -639,13 +680,10 @@ function Footer() {
           </span>
         </div>
         <div className="flex items-center gap-4">
-          <a href="#" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
+          <a href="https://github.com/Boopathi7878" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <Link2 size={18} />
           </a>
-          <a href="#" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
-            <AtSign size={18} />
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
+          <a href="#contact" aria-label="Contact me" className="text-[#2B2B28]/60 hover:text-[#2B2B28]">
             <Mail size={18} />
           </a>
         </div>
@@ -670,7 +708,8 @@ export default function App() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 140) current = id;
       }
-      setActive(current);
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setActive(atBottom ? "contact" : current);
     }
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
